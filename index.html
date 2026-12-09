@@ -36,7 +36,6 @@
       overflow-x: hidden;
     }
 
-    /* الترويسة العلوية مع الغلاف والشعار */
     .top-banner {
       position: relative;
       background: linear-gradient(90deg, rgba(6,23,51,0.92) 0%, rgba(11,44,93,0.78) 50%, rgba(6,23,51,0.92) 100%);
@@ -53,7 +52,7 @@
       height: 100%;
       object-fit: cover;
       object-position: center;
-      opacity: 0.28;
+      opacity: 0.34;
       pointer-events: none;
       z-index: 0;
     }
@@ -1153,28 +1152,40 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getDatabase, ref, push, set, update, onValue, remove } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
-    // أسماء ملفات الشعار والغلاف المرفوعة في مستودع GitHub
-    const LOGO_FILENAME = "logo.png";
-    const COVER_FILENAME = "cover.png";
+    // قائمة الاحتمالات لأسماء الشعار والغلاف في المستودع
+    const LOGO_CANDIDATES = ["IMG_2128.jpeg", "IMG_2128.jpg", "IMG_2347.png", "logo.png", "logo.jpg", "logo.jpeg"];
+    const COVER_CANDIDATES = ["IMG_2347.png", "IMG_2128.jpeg", "IMG_2128.jpg", "cover.png", "cover.jpg", "cover.jpeg"];
+    let resolvedLogoUrl = LOGO_CANDIDATES[0];
+
+    function loadWithFallback(imgEl, candidates, onResolved) {
+      if (!imgEl || !Array.isArray(candidates) || candidates.length === 0) return;
+      let idx = 0;
+
+      function tryNext() {
+        if (idx >= candidates.length) {
+          imgEl.style.display = "none";
+          return;
+        }
+        const candidate = candidates[idx++];
+        const testImg = new Image();
+        testImg.onload = () => {
+          imgEl.src = encodeURI(candidate);
+          imgEl.style.display = "block";
+          if (typeof onResolved === "function") onResolved(encodeURI(candidate));
+        };
+        testImg.onerror = tryNext;
+        testImg.src = encodeURI(candidate);
+      }
+
+      tryNext();
+    }
 
     function bindSchoolAssets() {
-      const logoTargets = ["schoolLogoImg", "sideLogoImg"];
-      logoTargets.forEach((id) => {
-        const el = document.getElementById(id);
-        if (!el) return;
-        el.src = encodeURI(LOGO_FILENAME);
-        el.onerror = () => {
-          el.style.display = "none";
-        };
+      loadWithFallback(document.getElementById("schoolLogoImg"), LOGO_CANDIDATES, (url) => {
+        resolvedLogoUrl = url;
       });
-
-      const coverEl = document.getElementById("schoolCoverImg");
-      if (coverEl) {
-        coverEl.src = encodeURI(COVER_FILENAME);
-        coverEl.onerror = () => {
-          coverEl.style.display = "none";
-        };
-      }
+      loadWithFallback(document.getElementById("sideLogoImg"), LOGO_CANDIDATES);
+      loadWithFallback(document.getElementById("schoolCoverImg"), COVER_CANDIDATES);
     }
 
     const firebaseConfig = {
@@ -1519,7 +1530,7 @@
         <div class="id-badge-card">
           <div class="id-badge-header">
             <div class="id-badge-brand">
-              <img src="${encodeURI(LOGO_FILENAME)}" class="id-badge-logo" alt="شعار المدرسة" onerror="this.style.display='none'" />
+              <img src="${resolvedLogoUrl}" class="id-badge-logo" alt="شعار المدرسة" onerror="this.style.display='none'" />
               <div>
                 <h4>ثانوية المتفوقين الثانية للبنين – الأنبار</h4>
                 <small>بطاقة هوية وتعريف عضو الهيئة التدريسية</small>
