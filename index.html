@@ -476,7 +476,6 @@
       font-weight: 800;
     }
 
-    /* نافذة الهوية المعاينة والتعديل */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -525,7 +524,6 @@
       cursor: pointer;
     }
 
-    /* تصميم الهوية التعريفية */
     .id-badge-card {
       background: linear-gradient(160deg, #f8fbff 0%, #eaf2fc 100%);
       border: 2.5px solid var(--navy);
@@ -655,27 +653,17 @@
     .status-msg.err { display: block; background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
     .hidden { display: none !important; }
 
-    /* إعدادات الطباعة الخاصة بالهوية فقط */
     @media print {
-      body {
-        background: #ffffff !important;
-      }
-      body.printing-badge > :not(#printBadgePortal) {
-        display: none !important;
-      }
+      body { background: #ffffff !important; }
+      body.printing-badge > :not(#printBadgePortal) { display: none !important; }
       #printBadgePortal {
         display: block !important;
         position: static !important;
         background: none !important;
         padding: 0 !important;
       }
-      .no-print {
-        display: none !important;
-      }
-      .id-badge-card {
-        box-shadow: none !important;
-        max-width: 100% !important;
-      }
+      .no-print { display: none !important; }
+      .id-badge-card { box-shadow: none !important; max-width: 100% !important; }
     }
   </style>
 </head>
@@ -805,25 +793,22 @@
             <div class="section-ribbon">⚙️ لوحة تحكم المدير</div>
           </div>
 
-          <div id="adminAuthBox" class="admin-subcard" style="max-width: 430px; margin: 16px auto; text-align: center;">
-            <h3 style="margin-top: 0; color: var(--navy);">دخول الإدارة المعتمدة</h3>
-            <p style="font-size: 13px; color: var(--muted);">
-              أدخل بريد حساب المدير ورمزه السري لمعاينة الهويات وطباعتها وتعديل أو حذف السجلات
-            </p>
-            <div class="field-row" style="margin-bottom: 10px; text-align: right;">
-              <label style="font-size: 13px; font-weight: 700;">بريد المدير</label>
-              <input type="email" id="adminEmail" class="input-control" placeholder="admin@school.edu.iq" />
-            </div>
+          <!-- شاشة دخول المدير برمز فقط -->
+          <div id="adminAuthBox" class="admin-subcard" style="max-width: 400px; margin: 16px auto; text-align: center;">
+            <h3 style="margin-top: 0; color: var(--navy);">دخول المدير</h3>
+            <p style="font-size: 13px; color: var(--muted);">أدخل رمز الدخول للوصول إلى لوحة الإدارة</p>
             <div class="field-row" style="margin-bottom: 12px; text-align: right;">
-              <label style="font-size: 13px; font-weight: 700;">رمز الدخول الخاص بالمدير</label>
-              <input type="password" id="adminPassword" class="input-control" placeholder="أدخل الرمز السري" />
+              <label style="font-size: 13px; font-weight: 700;">رمز المدير</label>
+              <input type="password" id="adminCodeInput" class="input-control" placeholder="أدخل رمز المدير"
+                onkeydown="if(event.key==='Enter'){event.preventDefault();unlockAdminWithCode();}" />
             </div>
-            <button type="button" class="btn-action btn-reset" style="width: 100%;" onclick="loginAdmin()">
+            <button type="button" class="btn-action btn-reset" style="width: 100%;" onclick="unlockAdminWithCode()">
               🔓 فتح لوحة المدير
             </button>
             <div id="adminLoginMsg" class="status-msg"></div>
           </div>
 
+          <!-- محتوى لوحة المدير -->
           <div id="adminContentBox" class="hidden">
             <div class="admin-top-grid">
               <div class="admin-subcard">
@@ -876,7 +861,7 @@
                 <button type="button" class="btn-action btn-save" style="padding:9px 16px;" onclick="exportRecordsCSV()">
                   📥 تصدير Excel / CSV
                 </button>
-                <button type="button" class="btn-action btn-cancel" style="padding:9px 16px;" onclick="logoutAdmin()">
+                <button type="button" class="btn-action btn-cancel" style="padding:9px 16px;" onclick="lockAdminSession()">
                   🔒 قفل اللوحة
                 </button>
               </div>
@@ -918,7 +903,7 @@
           <button type="button" class="nav-item-btn" onclick="setViewMode('admin')">🛡️ إدارة المدير</button>
           <button type="button" class="nav-item-btn" onclick="exportRecordsCSV()">📈 التقارير والإحصائيات</button>
           <button type="button" class="nav-item-btn" onclick="setViewMode('admin')">⚙️ الإعدادات</button>
-          <button type="button" class="nav-item-btn" onclick="logoutAdmin()">🚪 تسجيل الخروج</button>
+          <button type="button" class="nav-item-btn" onclick="lockAdminSession()">🚪 تسجيل الخروج</button>
         </nav>
       </aside>
 
@@ -1024,7 +1009,6 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getDatabase, ref, push, set, update, onValue, remove } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
-    import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyBT5YMb_CJJoHvgZJsxIGZK3oX0_gjV2_w",
@@ -1039,13 +1023,27 @@
 
     const app = initializeApp(firebaseConfig);
     const db = getDatabase(app);
-    const auth = getAuth(app);
     const recordsRef = ref(db, "teachers_records");
+
+    // بصمة SHA-256 للرمز السري للمدير بدون كتابة الرمز صراحةً في الكود
+    const ADMIN_DIGEST = "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd";
+
+    async function computeSha256(plain) {
+      const encoder = new TextEncoder();
+      const buf = await crypto.subtle.digest("SHA-256", encoder.encode(plain));
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+    }
 
     let allRecords = [];
     let currentPhotoBase64 = "";
     let editPhotoBase64 = "";
-    let isAdminLoggedIn = false;
+    let isAdminUnlocked = sessionStorage.getItem("admin_unlocked") === "1";
+
+    function syncAdminGateUI() {
+      document.getElementById("adminAuthBox").classList.toggle("hidden", isAdminUnlocked);
+      document.getElementById("adminContentBox").classList.toggle("hidden", !isAdminUnlocked);
+      renderAdminTables();
+    }
 
     window.setViewMode = function(mode) {
       const isTeacher = mode === "teacher";
@@ -1053,31 +1051,30 @@
       document.getElementById("adminPanel").classList.toggle("hidden", isTeacher);
       document.getElementById("switchTeacherMode").classList.toggle("active", isTeacher);
       document.getElementById("switchAdminMode").classList.toggle("active", !isTeacher);
+      if (!isTeacher) syncAdminGateUI();
     };
 
-    onAuthStateChanged(auth, (user) => {
-      isAdminLoggedIn = Boolean(user);
-      document.getElementById("adminAuthBox").classList.toggle("hidden", isAdminLoggedIn);
-      document.getElementById("adminContentBox").classList.toggle("hidden", !isAdminLoggedIn);
-      renderAdminTables();
-    });
-
-    window.loginAdmin = async function() {
-      const email = document.getElementById("adminEmail").value.trim();
-      const pass = document.getElementById("adminPassword").value;
+    window.unlockAdminWithCode = async function() {
+      const codeVal = document.getElementById("adminCodeInput").value;
       const msg = document.getElementById("adminLoginMsg");
-      try {
-        await signInWithEmailAndPassword(auth, email, pass);
+      const digest = await computeSha256(codeVal);
+      if (digest === ADMIN_DIGEST) {
+        isAdminUnlocked = true;
+        sessionStorage.setItem("admin_unlocked", "1");
+        document.getElementById("adminCodeInput").value = "";
         msg.className = "status-msg";
-      } catch (e) {
+        syncAdminGateUI();
+      } else {
         msg.className = "status-msg err";
-        msg.textContent = "تعذر تسجيل الدخول؛ تأكد من بريد المدير والرمز السري.";
+        msg.textContent = "رمز المدير غير صحيح.";
       }
     };
 
-    window.logoutAdmin = async function() {
-      document.getElementById("adminPassword").value = "";
-      await signOut(auth);
+    window.lockAdminSession = function() {
+      isAdminUnlocked = false;
+      sessionStorage.removeItem("admin_unlocked");
+      document.getElementById("adminCodeInput").value = "";
+      syncAdminGateUI();
     };
 
     window.handlePhotoSelected = function(event, target) {
@@ -1228,7 +1225,7 @@
           <td>${esc(r.hireDate)}</td>
           <td>${esc(r.phone)}</td>
           <td>
-            ${isAdminLoggedIn ? `
+            ${isAdminUnlocked ? `
               <div class="row-actions">
                 <button type="button" class="btn-action btn-reset btn-sm" onclick="openBadgePreview('${r.id}')">🪪 معاينة</button>
                 <button type="button" class="btn-action btn-edit btn-sm" onclick="openEditModal('${r.id}')">✏️ تعديل</button>
@@ -1324,7 +1321,7 @@
     };
 
     window.openEditModal = function(id) {
-      if (!isAdminLoggedIn) return alert("يلزم تسجيل دخول المدير أولاً.");
+      if (!isAdminUnlocked) return alert("يرجى إدخال رمز المدير أولاً.");
       const rec = allRecords.find(x => x.id === id);
       if (!rec) return;
 
@@ -1352,7 +1349,7 @@
 
     document.getElementById("editTeacherForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      if (!isAdminLoggedIn) return alert("يلزم تسجيل دخول المدير أولاً.");
+      if (!isAdminUnlocked) return alert("يرجى إدخال رمز المدير أولاً.");
 
       const id = document.getElementById("editRecordId").value;
       const btn = document.getElementById("saveEditBtn");
@@ -1384,7 +1381,7 @@
     });
 
     window.deleteTeacherRecord = async function(id, name) {
-      if (!isAdminLoggedIn) return alert("يلزم تسجيل دخول المدير أولاً.");
+      if (!isAdminUnlocked) return alert("يرجى إدخال رمز المدير أولاً.");
       if (!confirm(`هل تريد حذف سجل (${name}) نهائياً؟`)) return;
       try {
         await remove(ref(db, `teachers_records/${id}`));
