@@ -36,7 +36,7 @@
       overflow-x: hidden;
     }
 
-    /* الشريط المتحرك الاحترافي المضخم */
+    /* الشريط المتحرك الاحترافي المستمر بلا توقف */
     .pro-ticker-wrap {
       position: relative;
       width: 100%;
@@ -74,11 +74,8 @@
       width: max-content;
       direction: ltr;
       animation: continuousMarquee 22s linear infinite;
+      animation-play-state: running !important;
       will-change: transform;
-    }
-
-    .pro-ticker-wrap:hover .pro-ticker-track {
-      animation-play-state: paused;
     }
 
     .pro-ticker-group {
@@ -144,15 +141,6 @@
       }
       100% {
         transform: translate3d(-50%, 0, 0);
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .pro-ticker-track {
-        animation: none;
-        flex-wrap: wrap;
-        width: 100%;
-        justify-content: center;
       }
     }
 
@@ -839,7 +827,7 @@
 </head>
 <body>
 
-  <!-- شريط متحرك مستمر لا يتوقف -->
+  <!-- شريط متحرك مستمر لا يتوقف أبداً -->
   <div class="pro-ticker-wrap" aria-label="شريط اسم المدرسة المتحرك">
     <div class="pro-ticker-track">
       <div class="pro-ticker-group">
@@ -1312,7 +1300,6 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getDatabase, ref, push, set, update, onValue, remove } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
-    // الشعار الجديد المرفوع أولاً داخل الدائرة، والغلاف يبقى IMG_2347.png
     const LOGO_CANDIDATES = [
       "GEM_PHOTO_89A52BEB-2544-42DD-82C8-4D8BA30BDE78_L0_001_recent_photo_85A8AC55-B451-4D1E-9E56-16FB5989135A.jpg",
       "GEM_PHOTO_89A52BEB-2544-42DD-82C8-4D8BA30BDE78_L0_001_recent_photo_85A8AC55-B451-4D1E-9E56-16FB5989135A.jpeg",
