@@ -14,13 +14,12 @@
       --gold-dark: #c98a09;
       --gold-light: #ffe07d;
       --bg-grad: linear-gradient(135deg, #061733 0%, #0e3369 48%, #071b3d 100%);
-      --panel-bg: #eef4fb;
       --card-bg: #ffffff;
       --text: #0f172a;
       --muted: #475569;
-      --border: #94a3b8;
       --green-btn: linear-gradient(180deg, #22c55e 0%, #15803d 100%);
       --blue-btn: linear-gradient(180deg, #2563eb 0%, #1e3a8a 100%);
+      --amber-btn: linear-gradient(180deg, #f59e0b 0%, #b45309 100%);
       --red-btn: linear-gradient(180deg, #ef4444 0%, #b91c1c 100%);
       --shadow: 0 12px 30px rgba(0, 0, 0, 0.32);
     }
@@ -38,7 +37,6 @@
       overflow-x: hidden;
     }
 
-    /* الترويسة العلوية للمدرسة */
     .top-banner {
       position: relative;
       background: linear-gradient(90deg, rgba(6,23,51,0.95) 0%, rgba(15,52,108,0.88) 50%, rgba(6,23,51,0.96) 100%);
@@ -48,7 +46,7 @@
     }
 
     .banner-inner {
-      max-width: 1360px;
+      max-width: 1380px;
       margin: 0 auto;
       display: flex;
       align-items: center;
@@ -90,10 +88,6 @@
     .emblem-inner .cap { font-size: 20px; line-height: 1; }
     .emblem-inner .yr { font-size: 10px; font-weight: bold; color: var(--gold); margin-top: 2px; }
 
-    .school-titles {
-      text-align: right;
-    }
-
     .school-titles h1 {
       margin: 0;
       font-size: clamp(20px, 3vw, 32px);
@@ -101,13 +95,11 @@
       background: linear-gradient(180deg, #fff3b0 0%, #f5b921 55%, #d48c08 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      text-shadow: 0 2px 10px rgba(0,0,0,0.25);
     }
 
     .school-titles .en-sub {
       color: #e2e8f0;
       font-size: clamp(12px, 1.5vw, 15px);
-      letter-spacing: 0.3px;
       margin-top: 2px;
     }
 
@@ -120,10 +112,8 @@
       font-size: 13px;
       padding: 4px 16px;
       border-radius: 999px;
-      box-shadow: 0 2px 10px rgba(245, 185, 33, 0.35);
     }
 
-    /* أزرار التبديل بين نموذج المدرس ولوحة المدير */
     .mode-switcher {
       display: flex;
       gap: 10px;
@@ -148,9 +138,8 @@
       box-shadow: 0 0 15px rgba(245, 185, 33, 0.45);
     }
 
-    /* الحاوية الرئيسية */
     .main-shell {
-      max-width: 1360px;
+      max-width: 1380px;
       margin: 18px auto 34px;
       padding: 0 14px;
     }
@@ -163,21 +152,21 @@
     }
 
     @media (max-width: 980px) {
-      .workspace {
-        grid-template-columns: 1fr;
-      }
-      .side-menu {
-        order: -1;
-      }
+      .workspace { grid-template-columns: 1fr; }
+      .side-menu { order: -1; }
     }
 
-    /* الإطار الزجاجي الأزرق للبيانات */
     .glass-board {
       background: linear-gradient(180deg, rgba(226, 238, 252, 0.96) 0%, rgba(207, 226, 248, 0.95) 100%);
       border: 2px solid #7fb2e8;
       border-radius: 20px;
       padding: 18px;
       box-shadow: var(--shadow);
+    }
+
+    .ribbon-center {
+      text-align: center;
+      margin-bottom: 14px;
     }
 
     .section-ribbon {
@@ -191,16 +180,9 @@
       border-radius: 999px;
       font-size: 18px;
       font-weight: 800;
-      margin: 0 auto 18px;
       box-shadow: 0 4px 12px rgba(6, 23, 51, 0.35);
     }
 
-    .ribbon-center {
-      text-align: center;
-      margin-bottom: 14px;
-    }
-
-    /* نموذج إضافة بيانات المدرس */
     .teacher-form-grid {
       display: grid;
       grid-template-columns: 220px 1fr 1fr;
@@ -209,9 +191,7 @@
     }
 
     @media (max-width: 820px) {
-      .teacher-form-grid {
-        grid-template-columns: 1fr;
-      }
+      .teacher-form-grid { grid-template-columns: 1fr; }
     }
 
     .photo-box {
@@ -220,7 +200,6 @@
       border-radius: 16px;
       padding: 14px;
       text-align: center;
-      box-shadow: inset 0 0 10px rgba(30, 58, 138, 0.08);
     }
 
     .photo-box .photo-label {
@@ -238,7 +217,6 @@
       overflow: hidden;
       background: linear-gradient(180deg, #cbd5e1, #94a3b8);
       border: 2px solid var(--navy-mid);
-      position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -251,13 +229,8 @@
       display: none;
     }
 
-    .avatar-frame.has-img img {
-      display: block;
-    }
-
-    .avatar-frame.has-img .placeholder-silhouette {
-      display: none;
-    }
+    .avatar-frame.has-img img { display: block; }
+    .avatar-frame.has-img .placeholder-silhouette { display: none; }
 
     .placeholder-silhouette {
       width: 90px;
@@ -290,9 +263,6 @@
     }
 
     .field-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
       font-size: 13.5px;
       font-weight: 800;
       color: var(--navy-dark);
@@ -312,7 +282,6 @@
       font-size: 14px;
       color: var(--text);
       outline: none;
-      transition: 0.15s;
     }
 
     .input-control:focus, .select-control:focus {
@@ -333,22 +302,27 @@
     .btn-action {
       border: none;
       border-radius: 10px;
-      padding: 11px 24px;
+      padding: 10px 20px;
       color: #fff;
       font-weight: 800;
-      font-size: 14.5px;
+      font-size: 14px;
       cursor: pointer;
-      min-width: 145px;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
-      transition: transform 0.12s, opacity 0.2s;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.18);
+      transition: transform 0.12s;
     }
 
     .btn-action:active { transform: scale(0.98); }
     .btn-save { background: var(--green-btn); }
     .btn-reset { background: var(--blue-btn); }
+    .btn-edit { background: var(--amber-btn); }
     .btn-cancel { background: var(--red-btn); }
 
-    /* لوحة تحكم المدير */
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 12px;
+      border-radius: 8px;
+    }
+
     .admin-top-grid {
       display: grid;
       grid-template-columns: 1.05fr 1fr;
@@ -357,9 +331,7 @@
     }
 
     @media (max-width: 860px) {
-      .admin-top-grid {
-        grid-template-columns: 1fr;
-      }
+      .admin-top-grid { grid-template-columns: 1fr; }
     }
 
     .admin-subcard {
@@ -388,18 +360,8 @@
     .kpi-green { background: linear-gradient(135deg, #10b981, #047857); }
     .kpi-orange { background: linear-gradient(135deg, #f59e0b, #b45309); }
 
-    .kpi-num {
-      font-size: 26px;
-      font-weight: 900;
-      line-height: 1.1;
-    }
-
-    .kpi-lbl {
-      font-size: 12.5px;
-      font-weight: 700;
-      margin-top: 4px;
-      opacity: 0.96;
-    }
+    .kpi-num { font-size: 26px; font-weight: 900; line-height: 1.1; }
+    .kpi-lbl { font-size: 12.5px; font-weight: 700; margin-top: 4px; }
 
     .mini-table {
       width: 100%;
@@ -459,7 +421,12 @@
       border: 1px solid #94a3b8;
     }
 
-    /* القائمة الجانبية اليمنى */
+    .row-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: nowrap;
+    }
+
     .side-menu {
       background: linear-gradient(180deg, #0b2d63 0%, #051633 100%);
       border: 2px solid #3b82f6;
@@ -483,30 +450,11 @@
       font-size: 38px;
     }
 
-    .principal-role {
-      font-size: 13px;
-      color: #cbd5e1;
-    }
+    .principal-role { font-size: 13px; color: #cbd5e1; }
+    .principal-name { font-size: 15px; font-weight: 800; color: #fff; margin-top: 2px; }
+    .online-tag { font-size: 12px; color: #4ade80; font-weight: 700; margin: 4px 0 14px; }
 
-    .principal-name {
-      font-size: 15px;
-      font-weight: 800;
-      color: #fff;
-      margin-top: 2px;
-    }
-
-    .online-tag {
-      font-size: 12px;
-      color: #4ade80;
-      font-weight: 700;
-      margin: 4px 0 14px;
-    }
-
-    .nav-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
+    .nav-stack { display: flex; flex-direction: column; gap: 8px; }
 
     .nav-item-btn {
       width: 100%;
@@ -519,7 +467,6 @@
       font-weight: 700;
       font-size: 13.5px;
       cursor: pointer;
-      transition: 0.15s;
     }
 
     .nav-item-btn.active-gold {
@@ -527,6 +474,172 @@
       color: #071730;
       border-color: #fef08a;
       font-weight: 800;
+    }
+
+    /* نافذة الهوية المعاينة والتعديل */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 12, 28, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 999;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 760px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: #ffffff;
+      border-radius: 20px;
+      border: 2px solid var(--gold);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+      padding: 20px;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 10px;
+      margin-bottom: 16px;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .close-x {
+      background: #e2e8f0;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* تصميم الهوية التعريفية */
+    .id-badge-card {
+      background: linear-gradient(160deg, #f8fbff 0%, #eaf2fc 100%);
+      border: 2.5px solid var(--navy);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(11, 44, 93, 0.16);
+    }
+
+    .id-badge-header {
+      background: linear-gradient(90deg, var(--navy-dark), var(--navy-mid));
+      color: #fff;
+      padding: 14px 18px;
+      border-bottom: 3px solid var(--gold);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .id-badge-header h4 {
+      margin: 0;
+      font-size: 17px;
+      color: var(--gold-light);
+    }
+
+    .id-badge-header small {
+      color: #e2e8f0;
+      font-size: 12px;
+    }
+
+    .id-badge-tag {
+      background: var(--gold);
+      color: var(--navy-dark);
+      font-weight: 900;
+      font-size: 12px;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .id-badge-body {
+      padding: 18px;
+      display: grid;
+      grid-template-columns: 165px 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (max-width: 640px) {
+      .id-badge-body { grid-template-columns: 1fr; text-align: center; }
+    }
+
+    .id-photo-box {
+      width: 155px;
+      height: 180px;
+      margin: 0 auto;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 2px solid var(--navy);
+      background: #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .id-photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .id-info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 560px) {
+      .id-info-grid { grid-template-columns: 1fr; }
+    }
+
+    .id-info-item {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-right: 4px solid var(--royal);
+      border-radius: 8px;
+      padding: 8px 11px;
+      text-align: right;
+    }
+
+    .id-info-item span {
+      display: block;
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .id-info-item strong {
+      display: block;
+      font-size: 14px;
+      color: var(--navy-dark);
+      margin-top: 2px;
+    }
+
+    .id-badge-footer {
+      background: #e2e8f0;
+      padding: 10px 18px;
+      font-size: 12px;
+      color: var(--navy-dark);
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
     }
 
     .status-msg {
@@ -541,11 +654,33 @@
     .status-msg.ok { display: block; background: #dcfce7; color: #166534; border: 1px solid #86efac; }
     .status-msg.err { display: block; background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
     .hidden { display: none !important; }
+
+    /* إعدادات الطباعة الخاصة بالهوية فقط */
+    @media print {
+      body {
+        background: #ffffff !important;
+      }
+      body.printing-badge > :not(#printBadgePortal) {
+        display: none !important;
+      }
+      #printBadgePortal {
+        display: block !important;
+        position: static !important;
+        background: none !important;
+        padding: 0 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .id-badge-card {
+        box-shadow: none !important;
+        max-width: 100% !important;
+      }
+    }
   </style>
 </head>
 <body>
 
-  <!-- الترويسة العلوية للمدرسة -->
   <header class="top-banner">
     <div class="banner-inner">
       <div class="school-badge-box">
@@ -576,7 +711,6 @@
   <main class="main-shell">
     <div class="workspace">
 
-      <!-- المنطقة الرئيسية: نموذج المدرس أو نموذج المدير -->
       <section class="glass-board">
 
         <!-- 1) نموذج إضافة المعلومات من قبل المدرس -->
@@ -588,7 +722,6 @@
           <form id="teacherInfoForm">
             <div class="teacher-form-grid">
 
-              <!-- عمود الصورة الشخصية -->
               <div class="photo-box">
                 <div class="photo-label">الصورة الشخصية</div>
                 <div class="avatar-frame" id="avatarFrame">
@@ -598,77 +731,50 @@
                   </svg>
                   <img id="photoPreview" alt="صورة المدرس" />
                 </div>
-                <input type="file" id="photoInput" accept="image/*" class="hidden" onchange="handlePhotoSelected(event)" />
+                <input type="file" id="photoInput" accept="image/*" class="hidden" onchange="handlePhotoSelected(event, 'create')" />
                 <button type="button" class="choose-photo-btn" onclick="document.getElementById('photoInput').click()">
                   📷 اختيار صورة
                 </button>
               </div>
 
-              <!-- العمود الأوسط: الاسم، الجامعة، الهاتف، المباشرة، العنوان الوظيفي -->
               <div class="fields-col">
                 <div class="field-row">
-                  <div class="field-header">
-                    <span><span class="field-icon">👤</span>الاسم الرباعي و اللقب *</span>
-                  </div>
+                  <div class="field-header"><span class="field-icon">👤</span>الاسم الرباعي و اللقب *</div>
                   <input type="text" id="fullName" class="input-control" required placeholder="أدخل الاسم الرباعي واللقب" />
                 </div>
-
                 <div class="field-row">
-                  <div class="field-header">
-                    <span><span class="field-icon">🏛️</span>اسم الجامعة *</span>
-                  </div>
+                  <div class="field-header"><span class="field-icon">🏛️</span>اسم الجامعة *</div>
                   <input type="text" id="university" class="input-control" required placeholder="أدخل اسم الجامعة" />
                 </div>
-
                 <div class="field-row">
-                  <div class="field-header">
-                    <span><span class="field-icon">📞</span>رقم الهاتف *</span>
-                  </div>
+                  <div class="field-header"><span class="field-icon">📞</span>رقم الهاتف *</div>
                   <input type="tel" id="phone" class="input-control" required placeholder="أدخل رقم الهاتف" />
                 </div>
-
                 <div class="field-row">
-                  <div class="field-header">
-                    <span><span class="field-icon">📅</span>تاريخ المباشرة *</span>
-                  </div>
+                  <div class="field-header"><span class="field-icon">📅</span>تاريخ المباشرة *</div>
                   <input type="date" id="hireDate" class="input-control" required />
                 </div>
-
                 <div class="field-row">
-                  <div class="field-header">
-                    <span><span class="field-icon">💼</span>العنوان الوظيفي *</span>
-                  </div>
-                  <input type="text" id="jobTitle" class="input-control" required placeholder="أدخل العنوان الوظيفي (مثال: مدرس / معاون / محاضر)" />
+                  <div class="field-header"><span class="field-icon">💼</span>العنوان الوظيفي *</div>
+                  <input type="text" id="jobTitle" class="input-control" required placeholder="أدخل العنوان الوظيفي" />
                 </div>
               </div>
 
-              <!-- العمود الأيسر: اسم الأم، الكلية والاختصاص، المادة الدراسية، الدرجة العلمية -->
               <div class="fields-col">
                 <div class="field-row">
-                  <div class="field-header">
-                    <span><span class="field-icon">👩</span>اسم الام الثلاثي *</span>
-                  </div>
+                  <div class="field-header"><span class="field-icon">👩</span>اسم الام الثلاثي *</div>
                   <input type="text" id="motherName" class="input-control" required placeholder="أدخل اسم الأم الثلاثي" />
                 </div>
-
                 <div class="field-row">
-                  <div class="field-header">
-                    <span><span class="field-icon">📘</span>الكلية و الاختصاص *</span>
-                  </div>
+                  <div class="field-header"><span class="field-icon">📘</span>الكلية و الاختصاص *</div>
                   <input type="text" id="collegeSpec" class="input-control" required placeholder="أدخل الكلية و الاختصاص" />
                 </div>
-
                 <div class="field-row">
-                  <div class="field-header">
-                    <span><span class="field-icon">📚</span>الاختصاص / المادة الدراسية *</span>
-                  </div>
+                  <div class="field-header"><span class="field-icon">📚</span>الاختصاص / المادة الدراسية *</div>
                   <input type="text" id="teachingSubject" class="input-control" required placeholder="أدخل الاختصاص أو المادة الدراسية" />
                 </div>
-
                 <div class="field-row">
-                  <div class="field-header">
-                    <span><span class="field-icon">🎓</span>الدرجة العلمية *</span>
-                  </div>
+                  <div class="field-header"><span class="field-icon">🎓</span>الدرجة العلمية *</div>
                   <select id="academicDegree" class="select-control" required>
                     <option value="">اختر الدرجة العلمية</option>
                     <option value="ابتدائية">ابتدائية</option>
@@ -699,11 +805,10 @@
             <div class="section-ribbon">⚙️ لوحة تحكم المدير</div>
           </div>
 
-          <!-- شاشة تسجيل دخول المدير (بدون أي كلمة سر ظاهرة في الكود) -->
           <div id="adminAuthBox" class="admin-subcard" style="max-width: 430px; margin: 16px auto; text-align: center;">
             <h3 style="margin-top: 0; color: var(--navy);">دخول الإدارة المعتمدة</h3>
             <p style="font-size: 13px; color: var(--muted);">
-              أدخل بريد حساب المدير ورمزه السري للوصول الكامل إلى السجلات وصلاحيات الحذف
+              أدخل بريد حساب المدير ورمزه السري لمعاينة الهويات وطباعتها وتعديل أو حذف السجلات
             </p>
             <div class="field-row" style="margin-bottom: 10px; text-align: right;">
               <label style="font-size: 13px; font-weight: 700;">بريد المدير</label>
@@ -719,10 +824,8 @@
             <div id="adminLoginMsg" class="status-msg"></div>
           </div>
 
-          <!-- محتوى لوحة المدير بعد التحقق -->
           <div id="adminContentBox" class="hidden">
             <div class="admin-top-grid">
-              <!-- البطاقات الإحصائية -->
               <div class="admin-subcard">
                 <div class="stats-grid-2x2">
                   <div class="kpi-card kpi-blue">
@@ -744,7 +847,6 @@
                 </div>
               </div>
 
-              <!-- جدول أحدث البيانات -->
               <div class="admin-subcard">
                 <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
                   <strong style="color: var(--navy); font-size: 15px;">📊 أحدث البيانات</strong>
@@ -767,15 +869,14 @@
               </div>
             </div>
 
-            <!-- شريط البحث والتصدير -->
             <div class="admin-subcard" id="fullRecordsSection">
               <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:space-between; align-items:center; margin-bottom:12px;">
                 <input type="text" id="adminSearch" class="input-control" style="flex:1; min-width:220px;"
                   placeholder="بحث بالاسم، الجامعة، الكلية، المادة الدراسية، أو الدرجة العلمية..." oninput="renderAdminTables()" />
-                <button type="button" class="btn-action btn-save" style="padding:9px 16px; min-width:auto;" onclick="exportRecordsCSV()">
+                <button type="button" class="btn-action btn-save" style="padding:9px 16px;" onclick="exportRecordsCSV()">
                   📥 تصدير Excel / CSV
                 </button>
-                <button type="button" class="btn-action btn-cancel" style="padding:9px 16px; min-width:auto;" onclick="logoutAdmin()">
+                <button type="button" class="btn-action btn-cancel" style="padding:9px 16px;" onclick="logoutAdmin()">
                   🔒 قفل اللوحة
                 </button>
               </div>
@@ -787,19 +888,15 @@
                       <th>#</th>
                       <th>الصورة</th>
                       <th>الاسم الرباعي واللقب</th>
-                      <th>اسم الأم الثلاثي</th>
-                      <th>اسم الجامعة</th>
-                      <th>الكلية والاختصاص</th>
                       <th>الاختصاص / المادة</th>
-                      <th>رقم الهاتف</th>
-                      <th>العنوان الوظيفي</th>
-                      <th>تاريخ المباشرة</th>
                       <th>الدرجة العلمية</th>
-                      <th>إجراء الإدارة</th>
+                      <th>تاريخ المباشرة</th>
+                      <th>رقم الهاتف</th>
+                      <th>الإجراءات</th>
                     </tr>
                   </thead>
                   <tbody id="fullRecordsBody">
-                    <tr><td colspan="12" style="text-align:center; padding:16px;">جاري تحميل السجلات...</td></tr>
+                    <tr><td colspan="8" style="text-align:center; padding:16px;">جاري تحميل السجلات...</td></tr>
                   </tbody>
                 </table>
               </div>
@@ -809,7 +906,6 @@
 
       </section>
 
-      <!-- القائمة الجانبية اليمنى -->
       <aside class="side-menu">
         <div class="principal-avatar">👨‍💼</div>
         <div class="principal-role">مدير المدرسة</div>
@@ -829,9 +925,105 @@
     </div>
   </main>
 
+  <!-- نافذة معاينة الهوية وطباعتها -->
+  <div id="printBadgePortal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header no-print">
+        <h3 class="modal-title">🪪 معاينة هوية الأستاذ</h3>
+        <div style="display:flex; gap:8px;">
+          <button type="button" class="btn-action btn-save btn-sm" onclick="printCurrentBadge()">🖨️ طباعة الهوية</button>
+          <button type="button" class="close-x" onclick="closeBadgeModal()">✖ إغلاق</button>
+        </div>
+      </div>
+
+      <div id="badgeCardContainer"></div>
+    </div>
+  </div>
+
+  <!-- نافذة تعديل بيانات الأستاذ -->
+  <div id="editRecordModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title">✏️ تعديل بيانات الأستاذ</h3>
+        <button type="button" class="close-x" onclick="closeEditModal()">✖ إغلاق</button>
+      </div>
+
+      <form id="editTeacherForm">
+        <input type="hidden" id="editRecordId" />
+        <div class="teacher-form-grid" style="grid-template-columns: 190px 1fr 1fr;">
+          <div class="photo-box">
+            <div class="photo-label">الصورة الشخصية</div>
+            <div class="avatar-frame has-img" id="editAvatarFrame">
+              <img id="editPhotoPreview" alt="صورة الأستاذ" />
+            </div>
+            <input type="file" id="editPhotoInput" accept="image/*" class="hidden" onchange="handlePhotoSelected(event, 'edit')" />
+            <button type="button" class="choose-photo-btn" onclick="document.getElementById('editPhotoInput').click()">
+              📷 تغيير الصورة
+            </button>
+          </div>
+
+          <div class="fields-col">
+            <div class="field-row">
+              <div class="field-header">الاسم الرباعي و اللقب *</div>
+              <input type="text" id="editFullName" class="input-control" required />
+            </div>
+            <div class="field-row">
+              <div class="field-header">اسم الجامعة *</div>
+              <input type="text" id="editUniversity" class="input-control" required />
+            </div>
+            <div class="field-row">
+              <div class="field-header">رقم الهاتف *</div>
+              <input type="tel" id="editPhone" class="input-control" required />
+            </div>
+            <div class="field-row">
+              <div class="field-header">تاريخ المباشرة *</div>
+              <input type="date" id="editHireDate" class="input-control" required />
+            </div>
+            <div class="field-row">
+              <div class="field-header">العنوان الوظيفي *</div>
+              <input type="text" id="editJobTitle" class="input-control" required />
+            </div>
+          </div>
+
+          <div class="fields-col">
+            <div class="field-row">
+              <div class="field-header">اسم الام الثلاثي *</div>
+              <input type="text" id="editMotherName" class="input-control" required />
+            </div>
+            <div class="field-row">
+              <div class="field-header">الكلية و الاختصاص *</div>
+              <input type="text" id="editCollegeSpec" class="input-control" required />
+            </div>
+            <div class="field-row">
+              <div class="field-header">الاختصاص / المادة الدراسية *</div>
+              <input type="text" id="editTeachingSubject" class="input-control" required />
+            </div>
+            <div class="field-row">
+              <div class="field-header">الدرجة العلمية *</div>
+              <select id="editAcademicDegree" class="select-control" required>
+                <option value="">اختر الدرجة العلمية</option>
+                <option value="ابتدائية">ابتدائية</option>
+                <option value="متوسطة">متوسطة</option>
+                <option value="إعدادية">إعدادية</option>
+                <option value="بكالوريوس">بكالوريوس</option>
+                <option value="ماجستير">ماجستير</option>
+                <option value="دكتوراه">دكتوراه</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="action-bar">
+          <button type="submit" class="btn-action btn-save" id="saveEditBtn">💾 حفظ التعديلات</button>
+          <button type="button" class="btn-action btn-cancel" onclick="closeEditModal()">✖ إلغاء</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getDatabase, ref, push, set, onValue, remove } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+    import { getDatabase, ref, push, set, update, onValue, remove } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
     import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
     const firebaseConfig = {
@@ -852,6 +1044,7 @@
 
     let allRecords = [];
     let currentPhotoBase64 = "";
+    let editPhotoBase64 = "";
     let isAdminLoggedIn = false;
 
     window.setViewMode = function(mode) {
@@ -887,8 +1080,7 @@
       await signOut(auth);
     };
 
-    // ضغط الصورة الشخصية وتحويلها إلى Base64
-    window.handlePhotoSelected = function(event) {
+    window.handlePhotoSelected = function(event, target) {
       const file = event.target.files[0];
       if (!file) return;
 
@@ -901,7 +1093,6 @@
           const maxH = 420;
           let w = img.width;
           let h = img.height;
-
           const ratio = Math.min(maxW / w, maxH / h, 1);
           w = Math.round(w * ratio);
           h = Math.round(h * ratio);
@@ -911,10 +1102,15 @@
           const ctx = canvas.getContext("2d");
           ctx.drawImage(img, 0, 0, w, h);
 
-          currentPhotoBase64 = canvas.toDataURL("image/jpeg", 0.72);
-          const preview = document.getElementById("photoPreview");
-          preview.src = currentPhotoBase64;
-          document.getElementById("avatarFrame").classList.add("has-img");
+          const compressed = canvas.toDataURL("image/jpeg", 0.72);
+          if (target === "create") {
+            currentPhotoBase64 = compressed;
+            document.getElementById("photoPreview").src = compressed;
+            document.getElementById("avatarFrame").classList.add("has-img");
+          } else {
+            editPhotoBase64 = compressed;
+            document.getElementById("editPhotoPreview").src = compressed;
+          }
         };
         img.src = e.target.result;
       };
@@ -926,8 +1122,7 @@
       currentPhotoBase64 = "";
       document.getElementById("photoPreview").src = "";
       document.getElementById("avatarFrame").classList.remove("has-img");
-      const msg = document.getElementById("teacherStatusMsg");
-      msg.className = "status-msg";
+      document.getElementById("teacherStatusMsg").className = "status-msg";
     };
 
     window.cancelTeacherForm = function() {
@@ -989,10 +1184,8 @@
     function updateAdminKPIs() {
       document.getElementById("kpiTeachers").textContent = allRecords.length;
       document.getElementById("kpiTotal").textContent = allRecords.length;
-
       const subjects = new Set(allRecords.map(r => (r.teachingSubject || "").trim()).filter(Boolean));
       document.getElementById("kpiSubjects").textContent = subjects.size;
-
       const higher = allRecords.filter(r => ["ماجستير", "دكتوراه"].includes(r.academicDegree)).length;
       document.getElementById("kpiHigherDeg").textContent = higher;
     }
@@ -1021,7 +1214,7 @@
       }
 
       if (filtered.length === 0) {
-        fullBody.innerHTML = `<tr><td colspan="12" style="text-align:center; padding:16px; color:#64748b;">لا توجد سجلات مطابقة</td></tr>`;
+        fullBody.innerHTML = `<tr><td colspan="8" style="text-align:center; padding:16px; color:#64748b;">لا توجد سجلات مطابقة</td></tr>`;
         return;
       }
 
@@ -1030,22 +1223,165 @@
           <td>${idx + 1}</td>
           <td>${r.photo ? `<img src="${r.photo}" class="row-thumb" alt="صورة" />` : "—"}</td>
           <td><strong>${esc(r.fullName)}</strong></td>
-          <td>${esc(r.motherName)}</td>
-          <td>${esc(r.university)}</td>
-          <td>${esc(r.collegeSpec)}</td>
           <td>${esc(r.teachingSubject)}</td>
-          <td>${esc(r.phone)}</td>
-          <td>${esc(r.jobTitle)}</td>
-          <td>${esc(r.hireDate)}</td>
           <td>${esc(r.academicDegree)}</td>
+          <td>${esc(r.hireDate)}</td>
+          <td>${esc(r.phone)}</td>
           <td>
-            ${isAdminLoggedIn
-              ? `<button type="button" class="btn-action btn-cancel" style="padding:5px 10px; min-width:auto; font-size:12px;" onclick="deleteTeacherRecord('${r.id}', '${esc(r.fullName)}')">حذف</button>`
-              : `<span style="color:#64748b;">مقفل</span>`}
+            ${isAdminLoggedIn ? `
+              <div class="row-actions">
+                <button type="button" class="btn-action btn-reset btn-sm" onclick="openBadgePreview('${r.id}')">🪪 معاينة</button>
+                <button type="button" class="btn-action btn-edit btn-sm" onclick="openEditModal('${r.id}')">✏️ تعديل</button>
+                <button type="button" class="btn-action btn-cancel btn-sm" onclick="deleteTeacherRecord('${r.id}', '${esc(r.fullName)}')">🗑️ حذف</button>
+              </div>
+            ` : `<span style="color:#64748b;">مقفل</span>`}
           </td>
         </tr>
       `).join("");
     };
+
+    window.openBadgePreview = function(id) {
+      const rec = allRecords.find(x => x.id === id);
+      if (!rec) return;
+
+      const photoHtml = rec.photo
+        ? `<img src="${rec.photo}" alt="صورة الأستاذ" />`
+        : `<span style="font-size:46px; color:#64748b;">👤</span>`;
+
+      document.getElementById("badgeCardContainer").innerHTML = `
+        <div class="id-badge-card">
+          <div class="id-badge-header">
+            <div>
+              <h4>ثانوية المتفوقين الثانية للبنين – الأنبار</h4>
+              <small>بطاقة هوية وتعريف عضو الهيئة التدريسية</small>
+            </div>
+            <span class="id-badge-tag">هوية رسمية</span>
+          </div>
+
+          <div class="id-badge-body">
+            <div class="id-photo-box">${photoHtml}</div>
+
+            <div class="id-info-grid">
+              <div class="id-info-item">
+                <span>الاسم الرباعي واللقب</span>
+                <strong>${esc(rec.fullName)}</strong>
+              </div>
+              <div class="id-info-item">
+                <span>اسم الأم الثلاثي</span>
+                <strong>${esc(rec.motherName || "-")}</strong>
+              </div>
+              <div class="id-info-item">
+                <span>اسم الجامعة</span>
+                <strong>${esc(rec.university || "-")}</strong>
+              </div>
+              <div class="id-info-item">
+                <span>الكلية والاختصاص</span>
+                <strong>${esc(rec.collegeSpec || "-")}</strong>
+              </div>
+              <div class="id-info-item">
+                <span>الاختصاص / المادة الدراسية</span>
+                <strong>${esc(rec.teachingSubject || "-")}</strong>
+              </div>
+              <div class="id-info-item">
+                <span>الدرجة العلمية</span>
+                <strong>${esc(rec.academicDegree || "-")}</strong>
+              </div>
+              <div class="id-info-item">
+                <span>العنوان الوظيفي</span>
+                <strong>${esc(rec.jobTitle || "-")}</strong>
+              </div>
+              <div class="id-info-item">
+                <span>تاريخ المباشرة</span>
+                <strong>${esc(rec.hireDate || "-")}</strong>
+              </div>
+              <div class="id-info-item" style="grid-column: 1 / -1;">
+                <span>رقم الهاتف</span>
+                <strong>${esc(rec.phone || "-")}</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="id-badge-footer">
+            <span>إدارة ثانوية المتفوقين الثانية للبنين – الأنبار</span>
+            <span>تاريخ التسجيل: ${esc(rec.submittedAt || "-")}</span>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("printBadgePortal").classList.remove("hidden");
+    };
+
+    window.closeBadgeModal = function() {
+      document.getElementById("printBadgePortal").classList.add("hidden");
+    };
+
+    window.printCurrentBadge = function() {
+      document.body.classList.add("printing-badge");
+      window.print();
+      setTimeout(() => {
+        document.body.classList.remove("printing-badge");
+      }, 400);
+    };
+
+    window.openEditModal = function(id) {
+      if (!isAdminLoggedIn) return alert("يلزم تسجيل دخول المدير أولاً.");
+      const rec = allRecords.find(x => x.id === id);
+      if (!rec) return;
+
+      document.getElementById("editRecordId").value = rec.id;
+      document.getElementById("editFullName").value = rec.fullName || "";
+      document.getElementById("editMotherName").value = rec.motherName || "";
+      document.getElementById("editUniversity").value = rec.university || "";
+      document.getElementById("editCollegeSpec").value = rec.collegeSpec || "";
+      document.getElementById("editTeachingSubject").value = rec.teachingSubject || "";
+      document.getElementById("editPhone").value = rec.phone || "";
+      document.getElementById("editJobTitle").value = rec.jobTitle || "";
+      document.getElementById("editHireDate").value = rec.hireDate || "";
+      document.getElementById("editAcademicDegree").value = rec.academicDegree || "";
+
+      editPhotoBase64 = rec.photo || "";
+      const preview = document.getElementById("editPhotoPreview");
+      preview.src = editPhotoBase64 || "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='140'><rect width='100%25' height='100%25' fill='%23cbd5e1'/><text x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-size='40'>👤</text></svg>";
+
+      document.getElementById("editRecordModal").classList.remove("hidden");
+    };
+
+    window.closeEditModal = function() {
+      document.getElementById("editRecordModal").classList.add("hidden");
+    };
+
+    document.getElementById("editTeacherForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!isAdminLoggedIn) return alert("يلزم تسجيل دخول المدير أولاً.");
+
+      const id = document.getElementById("editRecordId").value;
+      const btn = document.getElementById("saveEditBtn");
+      btn.disabled = true;
+      btn.textContent = "⏳ جاري التحديث...";
+
+      const updatedFields = {
+        fullName: document.getElementById("editFullName").value.trim(),
+        motherName: document.getElementById("editMotherName").value.trim(),
+        university: document.getElementById("editUniversity").value.trim(),
+        collegeSpec: document.getElementById("editCollegeSpec").value.trim(),
+        teachingSubject: document.getElementById("editTeachingSubject").value.trim(),
+        phone: document.getElementById("editPhone").value.trim(),
+        jobTitle: document.getElementById("editJobTitle").value.trim(),
+        hireDate: document.getElementById("editHireDate").value,
+        academicDegree: document.getElementById("editAcademicDegree").value,
+        photo: editPhotoBase64
+      };
+
+      try {
+        await update(ref(db, `teachers_records/${id}`), updatedFields);
+        closeEditModal();
+      } catch (err) {
+        alert("تعذر حفظ التعديلات: " + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "💾 حفظ التعديلات";
+      }
+    });
 
     window.deleteTeacherRecord = async function(id, name) {
       if (!isAdminLoggedIn) return alert("يلزم تسجيل دخول المدير أولاً.");
