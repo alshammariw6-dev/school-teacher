@@ -77,6 +77,10 @@
       will-change: transform;
     }
 
+    .pro-ticker-wrap:hover .pro-ticker-track {
+      animation-play-state: paused;
+    }
+
     .pro-ticker-group {
       display: flex;
       align-items: center;
@@ -1308,15 +1312,18 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getDatabase, ref, push, set, update, onValue, remove } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
+    // الشعار الجديد المرفوع أولاً داخل الدائرة، والغلاف يبقى IMG_2347.png
     const LOGO_CANDIDATES = [
+      "GEM_PHOTO_89A52BEB-2544-42DD-82C8-4D8BA30BDE78_L0_001_recent_photo_85A8AC55-B451-4D1E-9E56-16FB5989135A.jpg",
+      "GEM_PHOTO_89A52BEB-2544-42DD-82C8-4D8BA30BDE78_L0_001_recent_photo_85A8AC55-B451-4D1E-9E56-16FB5989135A.jpeg",
+      "GEM_PHOTO_89A52BEB-2544-42DD-82C8-4D8BA30BDE78_L0_001_recent_photo_85A8AC55-B451-4D1E-9E56-16FB5989135A.png",
       "15C4F6DE-48EF-43FA-91F6-53C86EA173C8.png",
-      "IMG_2347.png",
       "logo.png",
       "logo.jpg"
     ];
     const COVER_CANDIDATES = [
       "IMG_2347.png",
-      "15C4F6DE-48EF-43FA-91F6-53C86EA173C8.png",
+      "IMG_2347.jpg",
       "cover.png",
       "cover.jpg"
     ];
