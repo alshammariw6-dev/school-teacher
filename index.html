@@ -71,18 +71,10 @@
 
     .pro-ticker-track {
       display: flex;
-      width: max-content;
-      direction: ltr;
-      animation: continuousMarquee 22s linear infinite;
-      animation-play-state: running !important;
-      will-change: transform;
-    }
-
-    .pro-ticker-group {
-      display: flex;
       align-items: center;
-      flex-shrink: 0;
+      width: max-content;
       direction: rtl;
+      will-change: transform;
     }
 
     .pro-ticker-item {
@@ -96,6 +88,7 @@
       border: 1px solid rgba(245, 185, 33, 0.45);
       box-shadow: 0 0 18px rgba(245, 185, 33, 0.18);
       white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .pro-ticker-text {
@@ -133,15 +126,6 @@
       background: linear-gradient(135deg, #fff3b0, #f5b921);
       box-shadow: 0 0 10px #ffd54f;
       flex-shrink: 0;
-    }
-
-    @keyframes continuousMarquee {
-      0% {
-        transform: translate3d(0, 0, 0);
-      }
-      100% {
-        transform: translate3d(-50%, 0, 0);
-      }
     }
 
     .top-banner {
@@ -827,43 +811,29 @@
 </head>
 <body>
 
-  <!-- شريط متحرك مستمر لا يتوقف أبداً -->
-  <div class="pro-ticker-wrap" aria-label="شريط اسم المدرسة المتحرك">
-    <div class="pro-ticker-track">
-      <div class="pro-ticker-group">
-        <span class="pro-ticker-item">
-          <span class="pro-ticker-gem"></span>
-          <span class="pro-ticker-text">ثانوية المتفوقين الثانية للبنين - الانبار</span>
-          <span class="pro-ticker-sub">waleed Alshammari</span>
-        </span>
-        <span class="pro-ticker-item">
-          <span class="pro-ticker-gem"></span>
-          <span class="pro-ticker-text">ثانوية المتفوقين الثانية للبنين - الانبار</span>
-          <span class="pro-ticker-sub">waleed Alshammari</span>
-        </span>
-        <span class="pro-ticker-item">
-          <span class="pro-ticker-gem"></span>
-          <span class="pro-ticker-text">ثانوية المتفوقين الثانية للبنين - الانبار</span>
-          <span class="pro-ticker-sub">waleed Alshammari</span>
-        </span>
-      </div>
-      <div class="pro-ticker-group" aria-hidden="true">
-        <span class="pro-ticker-item">
-          <span class="pro-ticker-gem"></span>
-          <span class="pro-ticker-text">ثانوية المتفوقين الثانية للبنين - الانبار</span>
-          <span class="pro-ticker-sub">waleed Alshammari</span>
-        </span>
-        <span class="pro-ticker-item">
-          <span class="pro-ticker-gem"></span>
-          <span class="pro-ticker-text">ثانوية المتفوقين الثانية للبنين - الانبار</span>
-          <span class="pro-ticker-sub">waleed Alshammari</span>
-        </span>
-        <span class="pro-ticker-item">
-          <span class="pro-ticker-gem"></span>
-          <span class="pro-ticker-text">ثانوية المتفوقين الثانية للبنين - الانبار</span>
-          <span class="pro-ticker-sub">waleed Alshammari</span>
-        </span>
-      </div>
+  <!-- شريط متحرك حلقي مستمر لا يتوقف أبداً -->
+  <div class="pro-ticker-wrap" id="tickerWrap" aria-label="شريط اسم المدرسة المتحرك">
+    <div class="pro-ticker-track" id="tickerTrack">
+      <span class="pro-ticker-item">
+        <span class="pro-ticker-gem"></span>
+        <span class="pro-ticker-text">ثانوية المتفوقين الثانية للبنين - الانبار</span>
+        <span class="pro-ticker-sub">waleed Alshammari</span>
+      </span>
+      <span class="pro-ticker-item">
+        <span class="pro-ticker-gem"></span>
+        <span class="pro-ticker-text">ثانوية المتفوقين الثانية للبنين - الانبار</span>
+        <span class="pro-ticker-sub">waleed Alshammari</span>
+      </span>
+      <span class="pro-ticker-item">
+        <span class="pro-ticker-gem"></span>
+        <span class="pro-ticker-text">ثانوية المتفوقين الثانية للبنين - الانبار</span>
+        <span class="pro-ticker-sub">waleed Alshammari</span>
+      </span>
+      <span class="pro-ticker-item">
+        <span class="pro-ticker-gem"></span>
+        <span class="pro-ticker-text">ثانوية المتفوقين الثانية للبنين - الانبار</span>
+        <span class="pro-ticker-sub">waleed Alshammari</span>
+      </span>
     </div>
   </div>
 
@@ -1295,6 +1265,55 @@
       </form>
     </div>
   </div>
+
+  <script>
+    // محرك حركة حلقية مستمرة للأبد لا يتوقف
+    (function startEndlessTicker() {
+      const wrap = document.getElementById("tickerWrap");
+      const track = document.getElementById("tickerTrack");
+      if (!wrap || !track) return;
+
+      const baseItems = Array.from(track.children);
+      while (track.scrollWidth < wrap.clientWidth * 3 + 600) {
+        baseItems.forEach((item) => {
+          const clone = item.cloneNode(true);
+          clone.setAttribute("aria-hidden", "true");
+          track.appendChild(clone);
+        });
+      }
+
+      let offset = 0;
+      const speedPxPerSec = 75;
+      let lastTime = performance.now();
+
+      function tick(now) {
+        const dt = Math.min((now - lastTime) / 1000, 0.1);
+        lastTime = now;
+        offset += speedPxPerSec * dt;
+
+        let first = track.firstElementChild;
+        while (first) {
+          const style = window.getComputedStyle(first);
+          const marginL = parseFloat(style.marginLeft) || 0;
+          const marginR = parseFloat(style.marginRight) || 0;
+          const itemTotalWidth = first.getBoundingClientRect().width + marginL + marginR;
+
+          if (offset >= itemTotalWidth && itemTotalWidth > 0) {
+            offset -= itemTotalWidth;
+            track.appendChild(first);
+            first = track.firstElementChild;
+          } else {
+            break;
+          }
+        }
+
+        track.style.transform = `translate3d(${offset}px, 0, 0)`;
+        requestAnimationFrame(tick);
+      }
+
+      requestAnimationFrame(tick);
+    })();
+  </script>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
