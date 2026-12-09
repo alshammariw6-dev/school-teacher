@@ -952,6 +952,14 @@
                   <input type="text" id="motherName" class="input-control" required placeholder="أدخل اسم الأم الثلاثي" />
                 </div>
                 <div class="field-row">
+                  <div class="field-header"><span class="field-icon">🪪</span>رقم البطاقة الوطنية *</div>
+                  <input type="text" id="nationalId" class="input-control" required placeholder="أدخل رقم البطاقة الوطنية" />
+                </div>
+                <div class="field-row">
+                  <div class="field-header"><span class="field-icon">🏠</span>عنوان السكن *</div>
+                  <input type="text" id="residentialAddress" class="input-control" required placeholder="أدخل عنوان السكن (المحافظة، القضاء أو الحي، أقرب نقطة دالة)" />
+                </div>
+                <div class="field-row">
                   <div class="field-header"><span class="field-icon">📘</span>الكلية و الاختصاص *</div>
                   <input type="text" id="collegeSpec" class="input-control" required placeholder="أدخل الكلية و الاختصاص" />
                 </div>
@@ -1061,7 +1069,7 @@
               <div class="admin-subcard" id="fullRecordsSection" style="margin-top:14px;">
                 <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:space-between; align-items:center; margin-bottom:12px;">
                   <input type="text" id="adminSearch" class="input-control" style="flex:1; min-width:220px;"
-                    placeholder="بحث بالاسم، الجامعة، الكلية، المادة الدراسية، أو الدرجة العلمية..." oninput="renderAdminTables()" />
+                    placeholder="بحث بالاسم، البطاقة الوطنية، السكن، الجامعة، الكلية، المادة الدراسية، أو الدرجة العلمية..." oninput="renderAdminTables()" />
                   <button type="button" class="btn-action btn-save" style="padding:9px 16px;" onclick="exportRecordsCSV()">
                     📥 تصدير Excel / CSV
                   </button>
@@ -1077,6 +1085,8 @@
                         <th>#</th>
                         <th>الصورة</th>
                         <th>الاسم الرباعي واللقب</th>
+                        <th>رقم البطاقة الوطنية</th>
+                        <th>عنوان السكن</th>
                         <th>الاختصاص / المادة</th>
                         <th>الدرجة العلمية</th>
                         <th>تاريخ المباشرة</th>
@@ -1085,7 +1095,7 @@
                       </tr>
                     </thead>
                     <tbody id="fullRecordsBody">
-                      <tr><td colspan="8" style="text-align:center; padding:16px;">جاري تحميل السجلات...</td></tr>
+                      <tr><td colspan="10" style="text-align:center; padding:16px;">جاري تحميل السجلات...</td></tr>
                     </tbody>
                   </table>
                 </div>
@@ -1264,6 +1274,14 @@
             <div class="field-row">
               <div class="field-header">اسم الام الثلاثي *</div>
               <input type="text" id="editMotherName" class="input-control" required />
+            </div>
+            <div class="field-row">
+              <div class="field-header">رقم البطاقة الوطنية *</div>
+              <input type="text" id="editNationalId" class="input-control" required />
+            </div>
+            <div class="field-row">
+              <div class="field-header">عنوان السكن *</div>
+              <input type="text" id="editResidentialAddress" class="input-control" required />
             </div>
             <div class="field-row">
               <div class="field-header">الكلية و الاختصاص *</div>
@@ -1598,6 +1616,8 @@
       const record = {
         fullName: document.getElementById("fullName").value.trim(),
         motherName: document.getElementById("motherName").value.trim(),
+        nationalId: document.getElementById("nationalId").value.trim(),
+        residentialAddress: document.getElementById("residentialAddress").value.trim(),
         university: document.getElementById("university").value.trim(),
         collegeSpec: document.getElementById("collegeSpec").value.trim(),
         teachingSubject: document.getElementById("teachingSubject").value.trim(),
@@ -1654,7 +1674,7 @@
 
       const q = (document.getElementById("adminSearch")?.value || "").toLowerCase().trim();
       const filtered = allRecords.filter(r =>
-        [r.fullName, r.motherName, r.university, r.collegeSpec, r.teachingSubject, r.phone, r.jobTitle, r.academicDegree]
+        [r.fullName, r.motherName, r.nationalId, r.residentialAddress, r.university, r.collegeSpec, r.teachingSubject, r.phone, r.jobTitle, r.academicDegree]
           .some(v => String(v || "").toLowerCase().includes(q))
       );
 
@@ -1671,7 +1691,7 @@
       }
 
       if (filtered.length === 0) {
-        fullBody.innerHTML = `<tr><td colspan="8" style="text-align:center; padding:16px; color:#64748b;">لا توجد سجلات مطابقة</td></tr>`;
+        fullBody.innerHTML = `<tr><td colspan="10" style="text-align:center; padding:16px; color:#64748b;">لا توجد سجلات مطابقة</td></tr>`;
         return;
       }
 
@@ -1680,6 +1700,8 @@
           <td>${idx + 1}</td>
           <td>${r.photo ? `<img src="${r.photo}" class="row-thumb" alt="صورة" />` : "—"}</td>
           <td><strong>${esc(r.fullName)}</strong></td>
+          <td>${esc(r.nationalId || "-")}</td>
+          <td>${esc(r.residentialAddress || "-")}</td>
           <td>${esc(r.teachingSubject)}</td>
           <td>${esc(r.academicDegree)}</td>
           <td>${esc(r.hireDate)}</td>
@@ -1760,6 +1782,14 @@
                 <strong>${esc(rec.motherName || "-")}</strong>
               </div>
               <div class="id-info-item">
+                <span>رقم البطاقة الوطنية</span>
+                <strong>${esc(rec.nationalId || "-")}</strong>
+              </div>
+              <div class="id-info-item">
+                <span>عنوان السكن</span>
+                <strong>${esc(rec.residentialAddress || "-")}</strong>
+              </div>
+              <div class="id-info-item">
                 <span>اسم الجامعة</span>
                 <strong>${esc(rec.university || "-")}</strong>
               </div>
@@ -1820,6 +1850,8 @@
       document.getElementById("editRecordId").value = rec.id;
       document.getElementById("editFullName").value = rec.fullName || "";
       document.getElementById("editMotherName").value = rec.motherName || "";
+      document.getElementById("editNationalId").value = rec.nationalId || "";
+      document.getElementById("editResidentialAddress").value = rec.residentialAddress || "";
       document.getElementById("editUniversity").value = rec.university || "";
       document.getElementById("editCollegeSpec").value = rec.collegeSpec || "";
       document.getElementById("editTeachingSubject").value = rec.teachingSubject || "";
@@ -1851,6 +1883,8 @@
       const updatedFields = {
         fullName: document.getElementById("editFullName").value.trim(),
         motherName: document.getElementById("editMotherName").value.trim(),
+        nationalId: document.getElementById("editNationalId").value.trim(),
+        residentialAddress: document.getElementById("editResidentialAddress").value.trim(),
         university: document.getElementById("editUniversity").value.trim(),
         collegeSpec: document.getElementById("editCollegeSpec").value.trim(),
         teachingSubject: document.getElementById("editTeachingSubject").value.trim(),
@@ -1890,12 +1924,12 @@
     window.exportRecordsCSV = function() {
       if (allRecords.length === 0) return alert("لا توجد سجلات لتصديرها.");
       const headers = [
-        "الاسم الرباعي واللقب", "اسم الأم الثلاثي", "اسم الجامعة",
+        "الاسم الرباعي واللقب", "اسم الأم الثلاثي", "رقم البطاقة الوطنية", "عنوان السكن", "اسم الجامعة",
         "الكلية والاختصاص", "الاختصاص / المادة الدراسية", "رقم الهاتف",
         "العنوان الوظيفي", "تاريخ المباشرة", "الدرجة العلمية", "وقت الإرسال"
       ];
       const rows = allRecords.map(r => [
-        r.fullName, r.motherName, r.university, r.collegeSpec,
+        r.fullName, r.motherName, r.nationalId, r.residentialAddress, r.university, r.collegeSpec,
         r.teachingSubject, r.phone, r.jobTitle, r.hireDate, r.academicDegree, r.submittedAt
       ].map(v => `"${String(v || "").replace(/"/g, '""')}"`).join(","));
 
