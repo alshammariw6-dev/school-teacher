@@ -337,6 +337,14 @@
       border-radius: 16px;
       padding: 14px;
       text-align: center;
+      position: sticky;
+      top: 14px;
+    }
+
+    @media (max-width: 820px) {
+      .photo-box {
+        position: static;
+      }
     }
 
     .photo-box .photo-label {
@@ -668,7 +676,7 @@
 
     .modal-card {
       width: 100%;
-      max-width: 760px;
+      max-width: 820px;
       max-height: 92vh;
       overflow-y: auto;
       background: #ffffff;
@@ -798,7 +806,7 @@
     }
 
     .id-info-item span { display: block; font-size: 11.5px; color: var(--muted); font-weight: 700; }
-    .id-info-item strong { display: block; font-size: 14px; color: var(--navy-dark); margin-top: 2px; }
+    .id-info-item strong { display: block; font-size: 13.5px; color: var(--navy-dark); margin-top: 2px; word-break: break-word; }
 
     .id-badge-footer {
       background: #e2e8f0;
@@ -923,30 +931,12 @@
                 </button>
               </div>
 
+              <!-- العمود الأول: الهوية والسكن والهاتف -->
               <div class="fields-col">
                 <div class="field-row">
                   <div class="field-header"><span class="field-icon">👤</span>الاسم الرباعي و اللقب *</div>
                   <input type="text" id="fullName" class="input-control" required placeholder="أدخل الاسم الرباعي واللقب" />
                 </div>
-                <div class="field-row">
-                  <div class="field-header"><span class="field-icon">🏛️</span>اسم الجامعة *</div>
-                  <input type="text" id="university" class="input-control" required placeholder="أدخل اسم الجامعة" />
-                </div>
-                <div class="field-row">
-                  <div class="field-header"><span class="field-icon">📞</span>رقم الهاتف *</div>
-                  <input type="tel" id="phone" class="input-control" required placeholder="أدخل رقم الهاتف" />
-                </div>
-                <div class="field-row">
-                  <div class="field-header"><span class="field-icon">📅</span>تاريخ المباشرة *</div>
-                  <input type="date" id="hireDate" class="input-control" required />
-                </div>
-                <div class="field-row">
-                  <div class="field-header"><span class="field-icon">💼</span>العنوان الوظيفي *</div>
-                  <input type="text" id="jobTitle" class="input-control" required placeholder="أدخل العنوان الوظيفي" />
-                </div>
-              </div>
-
-              <div class="fields-col">
                 <div class="field-row">
                   <div class="field-header"><span class="field-icon">👩</span>اسم الام الثلاثي *</div>
                   <input type="text" id="motherName" class="input-control" required placeholder="أدخل اسم الأم الثلاثي" />
@@ -956,8 +946,36 @@
                   <input type="text" id="nationalId" class="input-control" required placeholder="أدخل رقم البطاقة الوطنية" />
                 </div>
                 <div class="field-row">
+                  <div class="field-header"><span class="field-icon">💳</span>رقم البطاقة التموينية *</div>
+                  <input type="text" id="rationCardNo" class="input-control" required placeholder="أدخل رقم البطاقة التموينية" />
+                </div>
+                <div class="field-row">
+                  <div class="field-header"><span class="field-icon">🗂️</span>رقم بطاقة السكن *</div>
+                  <input type="text" id="residenceCardNo" class="input-control" required placeholder="أدخل رقم بطاقة السكن" />
+                </div>
+                <div class="field-row">
                   <div class="field-header"><span class="field-icon">🏠</span>عنوان السكن *</div>
-                  <input type="text" id="residentialAddress" class="input-control" required placeholder="أدخل عنوان السكن (المحافظة، القضاء أو الحي، أقرب نقطة دالة)" />
+                  <input type="text" id="residentialAddress" class="input-control" required placeholder="أدخل عنوان السكن (المحافظة، القضاء أو الحي)" />
+                </div>
+                <div class="field-row">
+                  <div class="field-header"><span class="field-icon">🏘️</span>محلة ، دار ، زقاق *</div>
+                  <input type="text" id="neighborhoodDetails" class="input-control" required placeholder="مثال: محلة 310، دار 14، زقاق 5" />
+                </div>
+                <div class="field-row">
+                  <div class="field-header"><span class="field-icon">📍</span>اقرب نقطة دالة *</div>
+                  <input type="text" id="nearestLandmark" class="input-control" required placeholder="أدخل أقرب نقطة دالة لمحل السكن" />
+                </div>
+                <div class="field-row">
+                  <div class="field-header"><span class="field-icon">📞</span>رقم الهاتف *</div>
+                  <input type="tel" id="phone" class="input-control" required placeholder="أدخل رقم الهاتف" />
+                </div>
+              </div>
+
+              <!-- العمود الثاني: الدراسة والتعيين والأوامر -->
+              <div class="fields-col">
+                <div class="field-row">
+                  <div class="field-header"><span class="field-icon">🏛️</span>اسم الجامعة *</div>
+                  <input type="text" id="university" class="input-control" required placeholder="أدخل اسم الجامعة" />
                 </div>
                 <div class="field-row">
                   <div class="field-header"><span class="field-icon">📘</span>الكلية و الاختصاص *</div>
@@ -978,6 +996,34 @@
                     <option value="ماجستير">ماجستير</option>
                     <option value="دكتوراه">دكتوراه</option>
                   </select>
+                </div>
+                <div class="field-row">
+                  <div class="field-header"><span class="field-icon">🗓️</span>سنة التخرج *</div>
+                  <input type="text" id="graduationYear" class="input-control" required placeholder="مثال: 2018" />
+                </div>
+                <div class="field-row">
+                  <div class="field-header"><span class="field-icon">💼</span>العنوان الوظيفي *</div>
+                  <input type="text" id="jobTitle" class="input-control" required placeholder="أدخل العنوان الوظيفي" />
+                </div>
+                <div class="field-row">
+                  <div class="field-header"><span class="field-icon">📅</span>تاريخ اول مباشرة *</div>
+                  <input type="date" id="firstHireDate" class="input-control" required />
+                </div>
+                <div class="field-row">
+                  <div class="field-header"><span class="field-icon">🏫</span>تاريخ المباشرة بالمدرسة *</div>
+                  <input type="date" id="hireDate" class="input-control" required />
+                </div>
+                <div class="field-row">
+                  <div class="field-header"><span class="field-icon">📜</span>رقم الامر الوزاري للتعيين و تاريخة *</div>
+                  <input type="text" id="ministerialOrder" class="input-control" required placeholder="مثال: 12345 في 2020/05/10" />
+                </div>
+                <div class="field-row">
+                  <div class="field-header"><span class="field-icon">📄</span>رقم الأمر الاداري و تاريخة *</div>
+                  <input type="text" id="adminOrder" class="input-control" required placeholder="مثال: 6789 في 2020/06/01" />
+                </div>
+                <div class="field-row">
+                  <div class="field-header"><span class="field-icon">📌</span>رقم الامر الإداري بالمباشرة و تاريخة *</div>
+                  <input type="text" id="commencementOrder" class="input-control" required placeholder="مثال: 4321 في 2020/06/15" />
                 </div>
               </div>
 
@@ -1069,7 +1115,7 @@
               <div class="admin-subcard" id="fullRecordsSection" style="margin-top:14px;">
                 <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:space-between; align-items:center; margin-bottom:12px;">
                   <input type="text" id="adminSearch" class="input-control" style="flex:1; min-width:220px;"
-                    placeholder="بحث بالاسم، البطاقة الوطنية، السكن، الجامعة، الكلية، المادة الدراسية، أو الدرجة العلمية..." oninput="renderAdminTables()" />
+                    placeholder="بحث بالاسم، البطاقة الوطنية، السكن، الأوامر، المادة الدراسية، أو الدرجة العلمية..." oninput="renderAdminTables()" />
                   <button type="button" class="btn-action btn-save" style="padding:9px 16px;" onclick="exportRecordsCSV()">
                     📥 تصدير Excel / CSV
                   </button>
@@ -1086,16 +1132,18 @@
                         <th>الصورة</th>
                         <th>الاسم الرباعي واللقب</th>
                         <th>رقم البطاقة الوطنية</th>
-                        <th>عنوان السكن</th>
+                        <th>التموينية / السكن</th>
+                        <th>عنوان السكن والنقطة الدالة</th>
                         <th>الاختصاص / المادة</th>
-                        <th>الدرجة العلمية</th>
-                        <th>تاريخ المباشرة</th>
+                        <th>الدرجة وسنة التخرج</th>
+                        <th>أول مباشرة / المدرسة</th>
+                        <th>الأوامر الوزارية والإدارية</th>
                         <th>رقم الهاتف</th>
                         <th>الإجراءات</th>
                       </tr>
                     </thead>
                     <tbody id="fullRecordsBody">
-                      <tr><td colspan="10" style="text-align:center; padding:16px;">جاري تحميل السجلات...</td></tr>
+                      <tr><td colspan="12" style="text-align:center; padding:16px;">جاري تحميل السجلات...</td></tr>
                     </tbody>
                   </table>
                 </div>
@@ -1235,7 +1283,7 @@
 
       <form id="editTeacherForm">
         <input type="hidden" id="editRecordId" />
-        <div class="teacher-form-grid" style="grid-template-columns: 190px minmax(0, 1fr) minmax(0, 1fr);">
+        <div class="teacher-form-grid" style="grid-template-columns: 185px minmax(0, 1fr) minmax(0, 1fr);">
           <div class="photo-box">
             <div class="photo-label">الصورة الشخصية</div>
             <div class="avatar-frame has-img" id="editAvatarFrame">
@@ -1253,25 +1301,6 @@
               <input type="text" id="editFullName" class="input-control" required />
             </div>
             <div class="field-row">
-              <div class="field-header">اسم الجامعة *</div>
-              <input type="text" id="editUniversity" class="input-control" required />
-            </div>
-            <div class="field-row">
-              <div class="field-header">رقم الهاتف *</div>
-              <input type="tel" id="editPhone" class="input-control" required />
-            </div>
-            <div class="field-row">
-              <div class="field-header">تاريخ المباشرة *</div>
-              <input type="date" id="editHireDate" class="input-control" required />
-            </div>
-            <div class="field-row">
-              <div class="field-header">العنوان الوظيفي *</div>
-              <input type="text" id="editJobTitle" class="input-control" required />
-            </div>
-          </div>
-
-          <div class="fields-col">
-            <div class="field-row">
               <div class="field-header">اسم الام الثلاثي *</div>
               <input type="text" id="editMotherName" class="input-control" required />
             </div>
@@ -1280,8 +1309,35 @@
               <input type="text" id="editNationalId" class="input-control" required />
             </div>
             <div class="field-row">
+              <div class="field-header">رقم البطاقة التموينية *</div>
+              <input type="text" id="editRationCardNo" class="input-control" required />
+            </div>
+            <div class="field-row">
+              <div class="field-header">رقم بطاقة السكن *</div>
+              <input type="text" id="editResidenceCardNo" class="input-control" required />
+            </div>
+            <div class="field-row">
               <div class="field-header">عنوان السكن *</div>
               <input type="text" id="editResidentialAddress" class="input-control" required />
+            </div>
+            <div class="field-row">
+              <div class="field-header">محلة ، دار ، زقاق *</div>
+              <input type="text" id="editNeighborhoodDetails" class="input-control" required />
+            </div>
+            <div class="field-row">
+              <div class="field-header">اقرب نقطة دالة *</div>
+              <input type="text" id="editNearestLandmark" class="input-control" required />
+            </div>
+            <div class="field-row">
+              <div class="field-header">رقم الهاتف *</div>
+              <input type="tel" id="editPhone" class="input-control" required />
+            </div>
+          </div>
+
+          <div class="fields-col">
+            <div class="field-row">
+              <div class="field-header">اسم الجامعة *</div>
+              <input type="text" id="editUniversity" class="input-control" required />
             </div>
             <div class="field-row">
               <div class="field-header">الكلية و الاختصاص *</div>
@@ -1302,6 +1358,34 @@
                 <option value="ماجستير">ماجستير</option>
                 <option value="دكتوراه">دكتوراه</option>
               </select>
+            </div>
+            <div class="field-row">
+              <div class="field-header">سنة التخرج *</div>
+              <input type="text" id="editGraduationYear" class="input-control" required />
+            </div>
+            <div class="field-row">
+              <div class="field-header">العنوان الوظيفي *</div>
+              <input type="text" id="editJobTitle" class="input-control" required />
+            </div>
+            <div class="field-row">
+              <div class="field-header">تاريخ اول مباشرة *</div>
+              <input type="date" id="editFirstHireDate" class="input-control" required />
+            </div>
+            <div class="field-row">
+              <div class="field-header">تاريخ المباشرة بالمدرسة *</div>
+              <input type="date" id="editHireDate" class="input-control" required />
+            </div>
+            <div class="field-row">
+              <div class="field-header">رقم الامر الوزاري للتعيين و تاريخة *</div>
+              <input type="text" id="editMinisterialOrder" class="input-control" required />
+            </div>
+            <div class="field-row">
+              <div class="field-header">رقم الأمر الاداري و تاريخة *</div>
+              <input type="text" id="editAdminOrder" class="input-control" required />
+            </div>
+            <div class="field-row">
+              <div class="field-header">رقم الامر الإداري بالمباشرة و تاريخة *</div>
+              <input type="text" id="editCommencementOrder" class="input-control" required />
             </div>
           </div>
         </div>
@@ -1606,6 +1690,32 @@
       msg.textContent = "تم إلغاء الإدخال الحالي.";
     };
 
+    function collectTeacherFormPayload(prefix = "") {
+      const id = (name) => document.getElementById(prefix ? prefix + name[0].toUpperCase() + name.slice(1) : name).value.trim();
+      return {
+        fullName: id("fullName"),
+        motherName: id("motherName"),
+        nationalId: id("nationalId"),
+        rationCardNo: id("rationCardNo"),
+        residenceCardNo: id("residenceCardNo"),
+        residentialAddress: id("residentialAddress"),
+        neighborhoodDetails: id("neighborhoodDetails"),
+        nearestLandmark: id("nearestLandmark"),
+        phone: id("phone"),
+        university: id("university"),
+        collegeSpec: id("collegeSpec"),
+        teachingSubject: id("teachingSubject"),
+        academicDegree: id("academicDegree"),
+        graduationYear: id("graduationYear"),
+        jobTitle: id("jobTitle"),
+        firstHireDate: id("firstHireDate"),
+        hireDate: id("hireDate"),
+        ministerialOrder: id("ministerialOrder"),
+        adminOrder: id("adminOrder"),
+        commencementOrder: id("commencementOrder")
+      };
+    }
+
     document.getElementById("teacherInfoForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const btn = document.getElementById("saveTeacherBtn");
@@ -1614,17 +1724,7 @@
       btn.textContent = "⏳ جاري الحفظ...";
 
       const record = {
-        fullName: document.getElementById("fullName").value.trim(),
-        motherName: document.getElementById("motherName").value.trim(),
-        nationalId: document.getElementById("nationalId").value.trim(),
-        residentialAddress: document.getElementById("residentialAddress").value.trim(),
-        university: document.getElementById("university").value.trim(),
-        collegeSpec: document.getElementById("collegeSpec").value.trim(),
-        teachingSubject: document.getElementById("teachingSubject").value.trim(),
-        phone: document.getElementById("phone").value.trim(),
-        jobTitle: document.getElementById("jobTitle").value.trim(),
-        hireDate: document.getElementById("hireDate").value,
-        academicDegree: document.getElementById("academicDegree").value,
+        ...collectTeacherFormPayload(""),
         photo: currentPhotoBase64,
         submittedAt: new Date().toLocaleString("ar-IQ")
       };
@@ -1674,8 +1774,12 @@
 
       const q = (document.getElementById("adminSearch")?.value || "").toLowerCase().trim();
       const filtered = allRecords.filter(r =>
-        [r.fullName, r.motherName, r.nationalId, r.residentialAddress, r.university, r.collegeSpec, r.teachingSubject, r.phone, r.jobTitle, r.academicDegree]
-          .some(v => String(v || "").toLowerCase().includes(q))
+        [
+          r.fullName, r.motherName, r.nationalId, r.rationCardNo, r.residenceCardNo,
+          r.residentialAddress, r.neighborhoodDetails, r.nearestLandmark, r.phone,
+          r.university, r.collegeSpec, r.teachingSubject, r.academicDegree, r.graduationYear,
+          r.jobTitle, r.firstHireDate, r.hireDate, r.ministerialOrder, r.adminOrder, r.commencementOrder
+        ].some(v => String(v || "").toLowerCase().includes(q))
       );
 
       if (allRecords.length === 0) {
@@ -1691,7 +1795,7 @@
       }
 
       if (filtered.length === 0) {
-        fullBody.innerHTML = `<tr><td colspan="10" style="text-align:center; padding:16px; color:#64748b;">لا توجد سجلات مطابقة</td></tr>`;
+        fullBody.innerHTML = `<tr><td colspan="12" style="text-align:center; padding:16px; color:#64748b;">لا توجد سجلات مطابقة</td></tr>`;
         return;
       }
 
@@ -1701,10 +1805,12 @@
           <td>${r.photo ? `<img src="${r.photo}" class="row-thumb" alt="صورة" />` : "—"}</td>
           <td><strong>${esc(r.fullName)}</strong></td>
           <td>${esc(r.nationalId || "-")}</td>
-          <td>${esc(r.residentialAddress || "-")}</td>
+          <td>تموينية: ${esc(r.rationCardNo || "-")}<br/>سكن: ${esc(r.residenceCardNo || "-")}</td>
+          <td>${esc(r.residentialAddress || "-")}<br/><small>${esc(r.neighborhoodDetails || "")} | ${esc(r.nearestLandmark || "")}</small></td>
           <td>${esc(r.teachingSubject)}</td>
-          <td>${esc(r.academicDegree)}</td>
-          <td>${esc(r.hireDate)}</td>
+          <td>${esc(r.academicDegree)}<br/><small>تخرج: ${esc(r.graduationYear || "-")}</small></td>
+          <td>أول: ${esc(r.firstHireDate || "-")}<br/>المدرسة: ${esc(r.hireDate || "-")}</td>
+          <td>وزاري: ${esc(r.ministerialOrder || "-")}<br/>إداري: ${esc(r.adminOrder || "-")} | مباشرة: ${esc(r.commencementOrder || "-")}</td>
           <td>${esc(r.phone)}</td>
           <td>
             ${isAdminUnlocked ? `
@@ -1786,8 +1892,28 @@
                 <strong>${esc(rec.nationalId || "-")}</strong>
               </div>
               <div class="id-info-item">
+                <span>رقم البطاقة التموينية</span>
+                <strong>${esc(rec.rationCardNo || "-")}</strong>
+              </div>
+              <div class="id-info-item">
+                <span>رقم بطاقة السكن</span>
+                <strong>${esc(rec.residenceCardNo || "-")}</strong>
+              </div>
+              <div class="id-info-item">
                 <span>عنوان السكن</span>
                 <strong>${esc(rec.residentialAddress || "-")}</strong>
+              </div>
+              <div class="id-info-item">
+                <span>محلة ، دار ، زقاق</span>
+                <strong>${esc(rec.neighborhoodDetails || "-")}</strong>
+              </div>
+              <div class="id-info-item">
+                <span>اقرب نقطة دالة</span>
+                <strong>${esc(rec.nearestLandmark || "-")}</strong>
+              </div>
+              <div class="id-info-item">
+                <span>رقم الهاتف</span>
+                <strong>${esc(rec.phone || "-")}</strong>
               </div>
               <div class="id-info-item">
                 <span>اسم الجامعة</span>
@@ -1806,16 +1932,32 @@
                 <strong>${esc(rec.academicDegree || "-")}</strong>
               </div>
               <div class="id-info-item">
+                <span>سنة التخرج</span>
+                <strong>${esc(rec.graduationYear || "-")}</strong>
+              </div>
+              <div class="id-info-item">
                 <span>العنوان الوظيفي</span>
                 <strong>${esc(rec.jobTitle || "-")}</strong>
               </div>
               <div class="id-info-item">
-                <span>تاريخ المباشرة</span>
+                <span>تاريخ اول مباشرة</span>
+                <strong>${esc(rec.firstHireDate || "-")}</strong>
+              </div>
+              <div class="id-info-item">
+                <span>تاريخ المباشرة بالمدرسة</span>
                 <strong>${esc(rec.hireDate || "-")}</strong>
               </div>
-              <div class="id-info-item" style="grid-column: 1 / -1;">
-                <span>رقم الهاتف</span>
-                <strong>${esc(rec.phone || "-")}</strong>
+              <div class="id-info-item">
+                <span>رقم الامر الوزاري للتعيين و تاريخة</span>
+                <strong>${esc(rec.ministerialOrder || "-")}</strong>
+              </div>
+              <div class="id-info-item">
+                <span>رقم الأمر الاداري و تاريخة</span>
+                <strong>${esc(rec.adminOrder || "-")}</strong>
+              </div>
+              <div class="id-info-item">
+                <span>رقم الامر الإداري بالمباشرة و تاريخة</span>
+                <strong>${esc(rec.commencementOrder || "-")}</strong>
               </div>
             </div>
           </div>
@@ -1851,14 +1993,23 @@
       document.getElementById("editFullName").value = rec.fullName || "";
       document.getElementById("editMotherName").value = rec.motherName || "";
       document.getElementById("editNationalId").value = rec.nationalId || "";
+      document.getElementById("editRationCardNo").value = rec.rationCardNo || "";
+      document.getElementById("editResidenceCardNo").value = rec.residenceCardNo || "";
       document.getElementById("editResidentialAddress").value = rec.residentialAddress || "";
+      document.getElementById("editNeighborhoodDetails").value = rec.neighborhoodDetails || "";
+      document.getElementById("editNearestLandmark").value = rec.nearestLandmark || "";
+      document.getElementById("editPhone").value = rec.phone || "";
       document.getElementById("editUniversity").value = rec.university || "";
       document.getElementById("editCollegeSpec").value = rec.collegeSpec || "";
       document.getElementById("editTeachingSubject").value = rec.teachingSubject || "";
-      document.getElementById("editPhone").value = rec.phone || "";
-      document.getElementById("editJobTitle").value = rec.jobTitle || "";
-      document.getElementById("editHireDate").value = rec.hireDate || "";
       document.getElementById("editAcademicDegree").value = rec.academicDegree || "";
+      document.getElementById("editGraduationYear").value = rec.graduationYear || "";
+      document.getElementById("editJobTitle").value = rec.jobTitle || "";
+      document.getElementById("editFirstHireDate").value = rec.firstHireDate || "";
+      document.getElementById("editHireDate").value = rec.hireDate || "";
+      document.getElementById("editMinisterialOrder").value = rec.ministerialOrder || "";
+      document.getElementById("editAdminOrder").value = rec.adminOrder || "";
+      document.getElementById("editCommencementOrder").value = rec.commencementOrder || "";
 
       editPhotoBase64 = rec.photo || "";
       const preview = document.getElementById("editPhotoPreview");
@@ -1881,17 +2032,7 @@
       btn.textContent = "⏳ جاري التحديث...";
 
       const updatedFields = {
-        fullName: document.getElementById("editFullName").value.trim(),
-        motherName: document.getElementById("editMotherName").value.trim(),
-        nationalId: document.getElementById("editNationalId").value.trim(),
-        residentialAddress: document.getElementById("editResidentialAddress").value.trim(),
-        university: document.getElementById("editUniversity").value.trim(),
-        collegeSpec: document.getElementById("editCollegeSpec").value.trim(),
-        teachingSubject: document.getElementById("editTeachingSubject").value.trim(),
-        phone: document.getElementById("editPhone").value.trim(),
-        jobTitle: document.getElementById("editJobTitle").value.trim(),
-        hireDate: document.getElementById("editHireDate").value,
-        academicDegree: document.getElementById("editAcademicDegree").value,
+        ...collectTeacherFormPayload("edit"),
         photo: editPhotoBase64
       };
 
@@ -1924,13 +2065,24 @@
     window.exportRecordsCSV = function() {
       if (allRecords.length === 0) return alert("لا توجد سجلات لتصديرها.");
       const headers = [
-        "الاسم الرباعي واللقب", "اسم الأم الثلاثي", "رقم البطاقة الوطنية", "عنوان السكن", "اسم الجامعة",
-        "الكلية والاختصاص", "الاختصاص / المادة الدراسية", "رقم الهاتف",
-        "العنوان الوظيفي", "تاريخ المباشرة", "الدرجة العلمية", "وقت الإرسال"
+        "الاسم الرباعي واللقب", "اسم الأم الثلاثي", "رقم البطاقة الوطنية",
+        "رقم البطاقة التموينية", "رقم بطاقة السكن", "عنوان السكن",
+        "محلة ، دار ، زقاق", "اقرب نقطة دالة", "رقم الهاتف",
+        "اسم الجامعة", "الكلية والاختصاص", "الاختصاص / المادة الدراسية",
+        "الدرجة العلمية", "سنة التخرج", "العنوان الوظيفي",
+        "تاريخ اول مباشرة", "تاريخ المباشرة بالمدرسة",
+        "رقم الامر الوزاري للتعيين و تاريخة", "رقم الأمر الاداري و تاريخة",
+        "رقم الامر الإداري بالمباشرة و تاريخة", "وقت الإرسال"
       ];
       const rows = allRecords.map(r => [
-        r.fullName, r.motherName, r.nationalId, r.residentialAddress, r.university, r.collegeSpec,
-        r.teachingSubject, r.phone, r.jobTitle, r.hireDate, r.academicDegree, r.submittedAt
+        r.fullName, r.motherName, r.nationalId,
+        r.rationCardNo, r.residenceCardNo, r.residentialAddress,
+        r.neighborhoodDetails, r.nearestLandmark, r.phone,
+        r.university, r.collegeSpec, r.teachingSubject,
+        r.academicDegree, r.graduationYear, r.jobTitle,
+        r.firstHireDate, r.hireDate,
+        r.ministerialOrder, r.adminOrder,
+        r.commencementOrder, r.submittedAt
       ].map(v => `"${String(v || "").replace(/"/g, '""')}"`).join(","));
 
       const csv = "\uFEFF" + [headers.join(","), ...rows].join("\n");
